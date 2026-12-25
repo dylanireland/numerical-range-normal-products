@@ -1,0 +1,485 @@
+% Numerical ranges of products of normal matrices: order three suffices. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Numerical ranges of products of normal matrices: order three suffices}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Products of normal matrices]{Numerical ranges of products of normal matrices: order three suffices}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{47A12, 15A60, 47B15}
+\keywords{numerical range, normal matrix, product of matrices}
+
+\begin{document}
+
+\begin{abstract}
+Let $A_1$ and $A_2$ be normal matrices of order $n$, and let $z$ be a point of the numerical range
+$W(A_1A_2)$ of their product. In 2024 Drury asked whether there are always normal matrices $B_1$ and $B_2$ of order
+three with $W(B_j)\subseteq W(A_j)$ and $z\in W(B_1B_2)$. We show that the answer is yes, and that the same is true for
+products of any number of normal matrices. For two factors the eigenvalues of $B_j$ can be chosen among those of
+$A_j$, and in this case the answer can also be put together from theorems in Drury's paper. Order three cannot be
+replaced by
+order two: we give two normal matrices of order three with entries $0$ and $\pm1$ such that $-1/2\in W(A_1A_2)$, while
+$-1/2\notin W(B_1B_2)$ for all normal matrices $B_j$ of order two with $W(B_j)\subseteq W(A_j)$. Order three also
+suffices for
+products of any number of arbitrary matrices, and for bounded normal operators on a Hilbert space, if the closure of
+$W(A_j)$ takes the
+place of $W(A_j)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The numerical range of a complex matrix $A$ of order $n$ is the set
+\[
+  W(A)=\{x^*Ax:\ x\in\CC^n,\ |x|=1\}.
+\]
+It is compact and convex, and if $A$ is normal, it is the convex hull of the eigenvalues of $A$. Drury \cite{D2} asks what
+can be said about $W(A_1A_2)$ if only $W(A_1)$ and $W(A_2)$ are known. The starting point is that matrices of order two
+suffice
+\cite[Lemma 1]{D2}: for every $z\in W(A_1A_2)$ there are $2\times2$ matrices $B_1,B_2$ with $W(B_j)\subseteq W(A_j)$ and
+$z\in W(B_1B_2)$. They are compressions of $A_1$ and $A_2$ to a space of dimension two. If $A_1$ and $A_2$ are normal,
+these
+compressions are in general not normal, and Drury's paper ends with a question about this case. In our words it reads as
+follows.
+
+\begin{question}[Drury {\cite[Question 1, p.~320]{D2}}]\label{q:drury}
+Let $A_1$ and $A_2$ be normal complex matrices of order $n$, and let $z\in W(A_1A_2)$. Are there always normal matrices
+$B_1$ and
+$B_2$ of order $3$ such that $W(B_1)\subseteq W(A_1)$, $W(B_2)\subseteq W(A_2)$ and $z\in W(B_1B_2)$?
+\end{question}
+
+The answer is yes, for two factors and for more.
+
+\begin{theorem}\label{thm:main}
+Let $k\ge2$, let $A_1,\dots,A_k$ be complex matrices of order $n$, and let $z\in W(A_1A_2\cdots A_k)$. Then there are
+matrices
+$B_1,\dots,B_k$ of order $3$ such that $W(B_j)\subseteq W(A_j)$ for all $j$ and $z\in W(B_1B_2\cdots B_k)$, and such
+that $B_j$ is
+normal whenever $A_j$ is normal. If $k=2$ and $A_1$ and $A_2$ are normal, then normal matrices $B_1$ and $B_2$ can be
+chosen such
+that every eigenvalue of $B_j$ is an eigenvalue of $A_j$.
+\end{theorem}
+
+For normal matrices order three is best possible, as the following example shows.
+
+\begin{theorem}\label{thm:example}
+The matrices
+\[
+  A_1=\begin{pmatrix}1&-1&0\\0&1&-1\\-1&0&1\end{pmatrix},\qquad
+  A_2=\begin{pmatrix}1&-1&0\\0&1&1\\1&0&1\end{pmatrix}
+\]
+are normal, both have the eigenvalues $0$ and $(3\pm i\sqrt3)/2$, and $-\frac12\in W(A_1A_2)$. If $B_1$ and $B_2$ are
+normal matrices
+of the same order with $W(B_j)\subseteq W(A_j)$ and $-\frac12\in W(B_1B_2)$, then all three numbers $0$ and
+$(3\pm i\sqrt3)/2$ are eigenvalues of $B_1$ and of $B_2$. In particular, $B_1$ and $B_2$ have order at least $3$.
+\end{theorem}
+
+If we add factors $A_3=\dots=A_k=I$, for which only $B_j=I$ is possible, we get the same for $k$ normal factors. For
+matrices that
+are not normal, order two suffices for $k=2$ by Drury's lemma, but not for $k\ge3$ (Proposition~\ref{prop:three}).
+
+\subsection*{What was known}
+
+For given numbers $a_1,\dots,a_n$ and $b_1,\dots,b_n$ Drury described all points of $W(A_1A_2)$, where $A_1$ and $A_2$
+run through
+the normal matrices with these eigenvalues \cite[Theorems 3 and 4]{D1}, \cite[Theorem 2]{D2}. They are the numbers $z$
+for which
+there are nonnegative weights $s_i$ and $t_i$, both with sum $1$, such that
+\begin{equation}\label{eq:criterion}
+  \Bigl|z-\sum_is_ia_i\cdot\sum_it_ib_i\Bigr|\le
+  \Bigl(\sum_is_i\Bigl|a_i-\sum_ls_la_l\Bigr|^2\Bigr)^{1/2}\Bigl(\sum_it_i\Bigl|b_i-\sum_lt_lb_l\Bigr|^2\Bigr)^{1/2}.
+\end{equation}
+So for two normal factors everything depends on how large the standard deviation of the eigenvalues can be if their
+mean is given. By
+\cite[Lemma 19]{D2} at most three eigenvalues are needed for the maximum if no four of them lie on a line or on a
+circle, and
+\cite[Theorem 21]{D2} expresses the maximum in the general case as a supremum over triangles whose vertices are extreme
+points of
+the numerical range. Together with Theorems 2, 8 and 18 of \cite{D2} this gives a positive answer to
+Question~\ref{q:drury}, although the paper does not say so. The proof below is direct. It does not need general
+position, because it
+uses only that a linear function on a polytope takes its maximum at a vertex, and it works for any number of factors.
+
+The point $-\frac12$ of Theorem~\ref{thm:example} lies on the boundary of the region that Drury found in \cite[Example
+12]{D2} for
+the same triangle $W(A_1)=W(A_2)$. That order two does not suffice is not stated in \cite{D2}.
+
+For a single normal matrix a reduction to few eigenvalues is older. Davis \cite{Da} extended the inequality of Kantorovich
+to normal matrices $A$ with positive definite real part and showed that the least value of
+$\operatorname{Re}(x^*Ax)/(|x|\,|Ax|)$ can be found from the pairs of eigenvalues of $A$ (quoted from the review in zbMATH).
+
+\section{Order three suffices}\label{sec:proof}
+
+\begin{lemma}\label{lem:three}
+Let $a_1,\dots,a_n\in\CC$, and let $s_1,\dots,s_n\ge0$ with $\sum_is_i=1$. Put $m=\sum_is_ia_i$. Then there are
+$p_1,\dots,p_n\ge0$, at
+most three of them different from $0$, such that
+\[
+  \sum_ip_i=1,\qquad\sum_ip_ia_i=m,\qquad\sum_ip_i|a_i|^2\ge\sum_is_i|a_i|^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+The set $\mathcal P$ of all $p\in\RR^n$ with $p_i\ge0$, $\sum_ip_i=1$ and $\sum_ip_ia_i=m$ is a polytope, and it
+contains $s$. The
+linear function $\sum_ip_i|a_i|^2$ takes its maximum on $\mathcal P$ at a vertex $p$. Suppose that four coordinates of
+$p$ are
+different from $0$. The conditions $\sum_ih_i=0$ and $\sum_ih_ia_i=0$ are three real linear equations. So they have a
+solution
+$h\in\RR^n$, $h\ne0$, whose coordinates are $0$ except for these four. For small $\delta>0$ both $p+\delta h$ and
+$p-\delta h$ belong
+to $\mathcal P$, and $p$ is not a vertex, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:factor}
+Let $A$ be a matrix of order $n$, let $y\in\CC^n$ be a unit vector, and write $Ay=my+r$ with $r$ orthogonal to $y$. Let
+$y'\in\CC^3$
+be a unit vector.
+\begin{enumerate}
+\item[(a)] If $A$ is normal, there are a number $S\ge|r|$ and three eigenvalues of $A$ (some of them may be equal) with
+the following
+property. For every $r'\in\CC^3$ that is orthogonal to $y'$ and has length $S$, there is a normal matrix $B$ of order
+$3$ with these
+eigenvalues and with $By'=my'+r'$.
+\item[(b)] For every $r'\in\CC^3$ that is orthogonal to $y'$ and has length $|r|$, there is a matrix $B$ of order $3$ with
+$W(B)\subseteq W(A)$ and $By'=my'+r'$. If $A$ is normal, then $B$ can be chosen normal.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $a_1,\dots,a_n$ be the eigenvalues of $A$ for an orthonormal basis $e_1,\dots,e_n$ of eigenvectors, and let
+$s_i=|e_i^*y|^2$.
+Then $\sum_is_i=1$, $m=y^*Ay=\sum_is_ia_i$ and $|r|^2=|Ay|^2-|m|^2=\sum_is_i|a_i|^2-|m|^2$. By Lemma~\ref{lem:three}
+there are three
+eigenvalues $c_1,c_2,c_3$ (if fewer are needed, we repeat one of them with weight $0$) and weights $p_1,p_2,p_3\ge0$
+with sum $1$ such
+that $\sum_ip_ic_i=m$ and
+\[
+  S^2:=\sum_ip_i|c_i-m|^2=\sum_ip_i|c_i|^2-|m|^2\ge|r|^2 .
+\]
+Let $D=\diag(c_1,c_2,c_3)$, $v=(\sqrt{p_1},\sqrt{p_2},\sqrt{p_3})^T$ and $t=Dv-mv$. Then $|v|=1$, $v^*Dv=m$, so
+$v^*t=0$, and
+$|t|^2=\sum_ip_i|c_i-m|^2=S^2$. Now let $r'$ be orthogonal to $y'$ with $|r'|=S$. There is a unitary matrix $V$ with
+$Vy'=v$ and
+$Vr'=t$. The matrix $B=V^*DV$ is normal with the eigenvalues $c_1,c_2,c_3$, and $By'=V^*Dv=V^*(mv+t)=my'+r'$.
+
+(b) If $A$ is normal, we replace the numbers $c_i$ in the proof of (a) by $m+\frac{|r|}S(c_i-m)$ (by $m$ if $S=0$).
+They belong to
+$W(A)$, because this set is convex and contains $m$ and all $c_i$. With the same weights they have the mean $m$, and
+the sum of the
+$p_i|c_i-m|^2$ is now $|r|^2$. The rest of the proof does not change, and $W(B)$ is the convex hull of the three new
+numbers.
+
+If $A$ is not normal, then $n\ge2$. Let $C$ be the compression of $A$ to a space of dimension two that contains $y$ and
+$r$, and let
+$C'$ be the direct sum of $C$ and the number $m$, a matrix of order three. Then $W(C')$ is the convex hull of $W(C)$
+and $m$, and so
+it is a part of $W(A)$. As vectors in the space of dimension two, $y$ and $r$ satisfy $Cy=my+r$. A unitary matrix that
+maps $y$ to $y'$
+and $r$ to $r'$ transforms $C'$ into $B$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $z=x^*A_1A_2\cdots A_kx$ with $|x|=1$. Put
+\[
+  p=A_1^*x,\qquad y_k=x,\qquad y_{j-1}=A_jy_j\quad(j=k,k-1,\dots,2),
+\]
+so that $z=p^*y_1$. Let $y_k'\in\CC^3$ be any unit vector. We construct $B_1$ and then $B_k,B_{k-1},\dots,B_2$ such
+that the vectors
+$p'=B_1^*y'_k$ and $y'_{j-1}=B_jy_j'$ satisfy
+\begin{equation}\label{eq:same}
+  |p'|=|p|,\qquad|y_j'|=|y_j|,\qquad(p')^*y_j'=p^*y_j\qquad(j=k,k-1,\dots,1).
+\end{equation}
+For $j=1$ this gives $(y_k')^*B_1B_2\cdots B_ky_k'=(p')^*y_1'=p^*y_1=z$, as claimed.
+
+Write $p=\overline mx+u$ with $u$ orthogonal to $x$, and choose any $u'\in\CC^3$ orthogonal to $y_k'$ with $|u'|=|u|$. By
+Lemma~\ref{lem:factor}(b) for the matrix $A_1^*$ there is a matrix $B_1$ with $W(B_1)\subseteq W(A_1)$ and
+$B_1^*y_k'=\overline my_k'+u'=p'$. So \eqref{eq:same} is true for $j=k$.
+
+Let \eqref{eq:same} be true for some $j\ge2$. If $y_j=0$, then $y_{j-1}=0$, and we can take $B_j=bI$ with any $b\in
+W(A_j)$. Otherwise
+let $y=y_j/|y_j|$ and $y'=y_j'/|y_j|$, and write $A_jy=my+r$ with $r$ orthogonal to $y$. Let $q$ and $q'$ be the
+components of $p$ and
+$p'$ that are orthogonal to $y$ and to $y'$. Since $|p'|=|p|$ and $(p')^*y'=p^*y$, we have $|q'|=|q|$. Hence
+$|p^*r|=|q^*r|\le|q'|\,|r|$. The vectors in $\CC^3$ that are orthogonal to $y'$ form a space of dimension two, which
+contains $q'$. So
+there is a vector $r'$ in this space with
+\[
+  |r'|=|r|\qquad\text{and}\qquad(p')^*r'=(q')^*r'=p^*r .
+\]
+By Lemma~\ref{lem:factor}(b) there is a matrix $B_j$ with $W(B_j)\subseteq W(A_j)$ and $B_jy'=my'+r'$. Then
+$y'_{j-1}=|y_j|(my'+r')$ and $y_{j-1}=|y_j|(my+r)$ have the same length, and the inner product of the first one with
+$p'$ is that of the
+second one with $p$. This is \eqref{eq:same} for $j-1$. If $A_j$ is normal, the lemma gives a normal matrix $B_j$, also
+for $j=1$, and
+so the first part of the theorem is proved.
+
+Now let $k=2$, and let $A_1$ and $A_2$ be normal. Write $A_1^*x=\overline{m_1}x+u$ and $A_2x=m_2x+v$ with $u$ and $v$
+orthogonal to
+$x$. Then $z=(A_1^*x)^*(A_2x)=m_1m_2+u^*v$. Let $S_1\ge|u|$ and $S_2\ge|v|$ be the numbers from
+Lemma~\ref{lem:factor}(a) for the normal
+matrices $A_1^*$ and $A_2$. We have $|u^*v|\le S_1S_2$. So in the space of dimension two of all vectors in $\CC^3$
+orthogonal to $y_2'$
+there are vectors $r_1,r_2$ of lengths $S_1$ and $S_2$ with $r_1^*r_2=u^*v$. The lemma gives normal matrices $B_1$ and
+$B_2$ whose
+eigenvalues are eigenvalues of $A_1$ and $A_2$ such that $B_1^*y_2'=\overline{m_1}y_2'+r_1$ and $B_2y_2'=m_2y_2'+r_2$.
+Then
+$(y_2')^*B_1B_2y_2'=m_1m_2+r_1^*r_2=z$.
+\end{proof}
+
+\begin{remark}\label{rem:circle}
+The three eigenvalues in Lemma~\ref{lem:three} can be read off from a picture. Suppose that a closed disc with center
+$o$ and radius
+$R$ contains all the numbers $a_i$, and that $m$ is a convex combination of numbers $a_i$ on its boundary circle. For
+all weights $p$
+with mean $m$ we have
+\[
+  \sum_ip_i|a_i|^2-|m|^2=\sum_ip_i|a_i-o|^2-|m-o|^2\le R^2-|m-o|^2,
+\]
+with equality if only the $a_i$ on the circle have weights different from $0$. So any three of them whose triangle
+contains
+$m$ will do. There is always such a disc: this is the dual of the linear program in the proof of Lemma~\ref{lem:three}.
+\end{remark}
+
+\section{Order two does not suffice}\label{sec:example}
+
+\begin{proof}[Proof of Theorem~\ref{thm:example}]
+Let $\Pi$ be the permutation matrix with $A_1=I-\Pi$, and let $E=\diag(1,1,-1)$. Then $A_2=EA_1E$. The eigenvalues of
+the unitary
+matrix $\Pi$ are the third roots of unity. So $A_1$ and $A_2$ are normal, and their eigenvalues are $0$ and
+$1-\frac12(-1\pm i\sqrt3)=\frac12(3\mp i\sqrt3)$. Moreover
+\[
+  A_1A_2=\begin{pmatrix}1&-2&-1\\-1&1&0\\0&1&1\end{pmatrix},\qquad
+  A_1A_2\begin{pmatrix}1\\1\\0\end{pmatrix}=\begin{pmatrix}-1\\0\\1\end{pmatrix},
+\]
+and with $x=(1,1,0)^T/\sqrt2$ we get $x^*A_1A_2x=-\frac12$.
+
+Let $T=W(A_1)=W(A_2)$. This is the triangle with the vertices $0$ and $(3\pm i\sqrt3)/2$, which lie on the circle
+$|w-1|=1$
+(Figure~\ref{fig:triangles}). So we have $|w-1|\le1$ for all $w\in T$, with equality only at the three vertices.
+
+Now let $B_1$ and $B_2$ be normal matrices of order $N$ with $W(B_j)\subseteq T$, and let $x\in\CC^N$ be a unit vector
+with
+$x^*B_1B_2x=-\frac12$. Put
+\[
+  f=B_2x-x,\qquad g=B_1^*x-x .
+\]
+All eigenvalues $w$ of $B_1$ and $B_2$ satisfy $|w-1|\le1$. So the normal matrices $B_2-I$ and $(B_1-I)^*$ have norm at
+most $1$, and
+$|f|\le1$, $|g|\le1$. Expanding the squares, we see that
+\begin{equation}\label{eq:square}
+  2\operatorname{Re}\,(x+g)^*(x+f)=|x+f+g|^2+1-|f|^2-|g|^2 .
+\end{equation}
+The left side is $2\operatorname{Re}\,(B_1^*x)^*(B_2x)=2\operatorname{Re}\,x^*B_1B_2x=-1$, and the right side is at
+least $0+1-1-1=-1$. So
+equality holds everywhere: $x+f+g=0$ and $|f|=|g|=1$. Hence
+\[
+  -\tfrac12=(x+g)^*(x+f)=(-f)^*(-g)=f^*g,
+\]
+and since $x=-f-g$, we get
+\[
+  x^*B_2x=x^*(x+f)=-x^*g=(f+g)^*g=\tfrac12,\qquad
+  x^*B_1^*x=x^*(x+g)=-x^*f=(f+g)^*f=\tfrac12 .
+\]
+
+Let $\xi_i$ be the coordinates of $x$ in an orthonormal basis of eigenvectors of $B_2$, and let $w_i$ be the
+eigenvalues. Then
+$\sum_i|\xi_i|^2=1$ and $\sum_i|\xi_i|^2|w_i-1|^2=|f|^2=1$, and therefore $|w_i-1|=1$ for all $i$ with $\xi_i\ne0$.
+These $w_i$ are
+vertices of $T$, and $\frac12=x^*B_2x=\sum_i|\xi_i|^2w_i$ is a convex combination of them. But $\frac12$ is an interior
+point of $T$,
+and so it is not a convex combination of two vertices. Hence all three vertices are eigenvalues of $B_2$. The same
+argument with $g$ in
+place of $f$ shows this for $B_1^*$, whose numerical range is also a part of $T$, and thus for $B_1$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.9]
+  \draw[gray] (1,0) circle (1);
+  \draw[->,gray] (-0.45,0) -- (2.5,0);
+  \draw[very thick] (0,0) -- (1.5,0.8660) -- (1.5,-0.8660) -- cycle;
+  \draw[thick,dashed] (0,0) -- (1,1) -- (1,-1) -- cycle;
+  \fill (0,0) circle (0.035);
+  \fill (1.5,0.8660) circle (0.035);
+  \fill (1.5,-0.8660) circle (0.035);
+  \fill (1,1) circle (0.035);
+  \fill (1,-1) circle (0.035);
+  \fill (0.5,0) circle (0.035);
+  \fill (1,0) circle (0.02);
+  \node[above left] at (0,0) {$0$};
+  \node[below] at (0.5,-0.02) {$\frac12$};
+  \node[below right] at (1,0) {$1$};
+  \node[right] at (1.53,0.93) {$\frac12(3+i\sqrt3)$};
+  \node[right] at (1.53,-0.93) {$\frac12(3-i\sqrt3)$};
+  \node[above] at (1,1.02) {$1+i$};
+  \node[below] at (1,-1.02) {$1-i$};
+  \begin{scope}[shift={(4.4,0)}]
+    \draw[->,very thick] (0,0) -- (1,0);
+    \draw[->,very thick] (0,0) -- (-0.5,0.8660);
+    \draw[->,very thick] (0,0) -- (-0.5,-0.8660);
+    \draw[->] (0,0) -- (0.5,0.8660);
+    \draw[->] (0,0) -- (0.5,-0.8660);
+    \node[right] at (1,0) {$x$};
+    \node[left] at (-0.5,0.8660) {$f$};
+    \node[left] at (-0.5,-0.8660) {$g$};
+    \node[right] at (0.5,0.8660) {$B_2x=x+f$};
+    \node[right] at (0.5,-0.8660) {$B_1^*x=x+g$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the triangle $T$ of Theorem~\ref{thm:example} in the circle $|w-1|=1$. The point $\frac12$ is in the
+interior. The dashed
+triangle has the same properties and leads to other examples (Remark~\ref{rem:others}). Right: the case of equality in
+the proof. The
+three unit vectors $x,f,g$ have the sum $0$, and $(B_1^*x)^*(B_2x)=\cos120^\circ=-\frac12$.}
+\label{fig:triangles}
+\end{figure}
+
+\begin{remark}\label{rem:others}
+Let $T_1$ and $T_2$ be any two triangles whose vertices lie on the circle $|w-1|=1$ and which contain $\frac12$ in
+their interior, for
+example the two triangles in Figure~\ref{fig:triangles}. The proof shows in the same way: if $B_1,B_2$ are normal with
+$W(B_j)\subseteq T_j$ and $-\frac12\in W(B_1B_2)$, then the vertices of $T_j$ are eigenvalues of $B_j$. Conversely,
+there are such
+matrices of order three. For the weights with $\sum_ip_ic_i=\frac12$ on the vertices $c_i$ of $T_j$ we have
+$\sum_ip_i|c_i-\frac12|^2=\sum_ip_i|c_i-1|^2-|\frac12-1|^2=\frac34$. So $z=-\frac12$ satisfies \eqref{eq:criterion}
+with equality, since
+$|-\frac12-\frac12\cdot\frac12|=\frac34$.
+\end{remark}
+
+For three factors that are not normal, order two does not suffice either. Let $E_{ij}$ be the matrix of order three
+with the entry $1$
+at the place $(i,j)$ and zeros elsewhere.
+
+\begin{proposition}\label{prop:three}
+Let $A_1=2E_{12}$, $A_2=2E_{23}$ and $A_3=2E_{31}$. Then $W(A_1)=W(A_2)=W(A_3)$ is the closed unit disc, and $8\in
+W(A_1A_2A_3)$. If
+$B_1,B_2,B_3$ are matrices of order two whose numerical ranges are parts of the closed unit disc, then $8\notin
+W(B_1B_2B_3)$.
+\end{proposition}
+
+\begin{proof}
+We have $A_1A_2A_3=8E_{11}$, and it is well known that $W(2E_{ij})$ is the closed unit disc for $i\ne j$. Let $B$ be a
+matrix whose
+numerical range is a part of this disc, $y$ a unit vector and $m=y^*By$. By \cite[Propositions 7 and 11]{D2} we have
+$|By-my|\le1+\sqrt{1-|m|^2}$. Hence
+\[
+  |By|^2\le|m|^2+\bigl(1+\sqrt{1-|m|^2}\,\bigr)^2=2+2\sqrt{1-|m|^2}\le4,
+\]
+and if $|By|=2$, then $m=0$, so $By$ is orthogonal to $y$. In particular, $\norm B\le2$. Now let $x\in\CC^2$ be a unit
+vector with
+$x^*B_1B_2B_3x=8$. The vectors $B_3x$, $B_2B_3x$ and $B_1^*x$ have at most the lengths $2$, $4$ and $2$, and since
+$(B_1^*x)^*(B_2B_3x)=8$, they have exactly these lengths. So $B_3x$ is orthogonal to $x$, and $B_2B_3x$ is orthogonal
+to $B_3x$. In
+$\CC^2$ this means that $B_2B_3x$ is a multiple of $x$. But $B_1^*x$ is orthogonal to $x$. So $(B_1^*x)^*(B_2B_3x)=0$,
+a contradiction.
+\end{proof}
+
+\section{Operators}\label{sec:operators}
+
+For a bounded operator $A$ on a complex Hilbert space let $W(A)=\{\langle Ax,x\rangle:|x|=1\}$, and denote the spectrum
+of $A$ by
+$\sigma(A)$. If $A$ is normal, the closure of $W(A)$ is the convex hull of $\sigma(A)$: the points of $W(A)$ are means of
+probability measures on $\sigma(A)$, and all points of $\sigma(A)$ are approximate eigenvalues.
+
+\begin{proposition}\label{prop:operators}
+Let $A_1,\dots,A_k$ be bounded normal operators on a complex Hilbert space, $k\ge2$, and let $z\in W(A_1A_2\cdots
+A_k)$. Then there are
+normal matrices $B_1,\dots,B_k$ of order $3$ with $z\in W(B_1B_2\cdots B_k)$ such that $W(B_j)$ is a part of the
+closure of $W(A_j)$ for
+all $j$. If $k=2$, the eigenvalues of $B_j$ can be chosen in $\sigma(A_j)$.
+\end{proposition}
+
+\begin{proof}
+Only the use of Lemma~\ref{lem:three} in the proof of Lemma~\ref{lem:factor}(a) has to be replaced. Let $y$ be a unit
+vector and $\mu$
+the spectral measure of $A$ for $y$. This is a probability measure on the compact set $\sigma(A)$ with mean $m=\langle
+Ay,y\rangle$ and
+$\int|w|^2d\mu=|Ay|^2$. Let $K$ be the convex hull of the compact set $\Gamma=\{(w,|w|^2):w\in\sigma(A)\}$ in
+$\CC\times\RR=\RR^3$. The
+point $(m,|Ay|^2)$ belongs to $K$. Let $h$ be the largest number with $(m,h)\in K$. Then $(m,h)$ is a boundary point of
+$K$. So there is a
+plane $F$ through it that has $K$ on one side, and $(m,h)$ belongs to $K\cap F$, which is the convex hull of
+$\Gamma\cap F$. By the theorem
+of Carath\'eodory in the plane $F$, it is a convex combination of at most three points $(c_i,|c_i|^2)$ of $\Gamma$. The
+weights $p_i$ of
+this combination satisfy $\sum_ip_ic_i=m$ and $\sum_ip_i|c_i|^2=h\ge|Ay|^2$. The rest of the proof remains as it is.
+\end{proof}
+
+The closure cannot be left out. Let $U$ be the bilateral shift on $\ell^2(\mathbb Z)$. This is a unitary operator
+without eigenvalues, whose
+spectrum is the unit circle, and $W(U)=W(U^*)$ is the open unit disc. We have $UU^*=I$ and $1\in W(UU^*)$. But a normal
+matrix $B$ with
+$W(B)$ in the open unit disc has norm less than $1$. So $1\notin W(B_1B_2)$ for any two such matrices.
+
+\section{Programs and an open question}\label{sec:programs}
+
+Two programs accompany this paper. They are written in Python, need no other packages, and run for less than a minute
+each. The program
+\file{verify.py} makes $350$ pairs of normal matrices of order $1$ to $7$ and unit vectors $x$ with rational entries,
+among them matrices
+with eigenvalues on a line or on a circle and with multiple eigenvalues. It finds the three eigenvalues of
+Lemma~\ref{lem:three} by
+looking at all triples, tests the inequalities of the proof and Remark~\ref{rem:circle} without rounding, and computes
+$B_1$
+and $B_2$. The program \file{second\_check.py} shares no code with the first one. It finds the three eigenvalues by
+moving weights and tests
+from outside that $z$ belongs to $W(B_1B_2)$. It also carries out the construction in the proof of
+Theorem~\ref{thm:main} for products of up
+to seven matrices, some of them normal and some not. Both programs look for normal matrices $B_1,B_2$ of order two with
+$W(B_j)\subseteq T$ that come close to the example. The smallest distance from $-\frac12$ to $W(B_1B_2)$ that they find
+is about $0.045$. No
+computation is used in the proofs.
+
+For more than two normal factors we can also ask for matrices $B_j$ whose eigenvalues are eigenvalues of $A_j$. Then
+the proof of
+Theorem~\ref{thm:main} works with order four, because there are four eigenvalues and weights with the same mean and
+exactly the same
+variance. We do not know whether order three suffices.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{Da}
+C. Davis, Extending the Kantorovi\v{c} inequality to normal matrices, \emph{Linear Algebra Appl.} \textbf{31} (1980),
+173-177. \href{https://doi.org/10.1016/0024-3795(80)90217-7}{doi:10.1016/0024-3795(80)90217-7}.
+
+\bibitem{D1}
+S. W. Drury, The numerical range of products of normal matrices, \emph{Linear Algebra Appl.} \textbf{288} (1999), 283-292.
+\href{https://doi.org/10.1016/S0024-3795(98)10224-0}{doi:10.1016/S0024-3795(98)10224-0}.
+
+\bibitem{D2}
+S. Drury, The numerical range of matrix products, \emph{Electron. J. Linear Algebra} \textbf{40} (2024), 307-321.
+\href{https://doi.org/10.13001/ela.2024.8491}{doi:10.13001/ela.2024.8491}.
+
+\end{thebibliography}
+
+\end{document}
