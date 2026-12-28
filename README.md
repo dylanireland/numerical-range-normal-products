@@ -8,6 +8,8 @@ In 2024 S. Drury asked whether 3 x 3 matrices are enough to describe a certain p
 matrices of any size [1]. The paper in this repository, [paper.tex](paper.tex), shows that the answer is yes,
 also for products of more than two matrices, and that 2 x 2 matrices are not enough.
 
+**The author of the question knew the answer.** Stephen Drury wrote on 25 December 2026 that he had already found it himself. The proof here was found independently.
+
 ## The question
 
 Take a square matrix A with complex entries. Every vector x of length 1 gives a complex number x\* A x. All these
