@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.10714](https://hexagonmath.org/2612.10714).
 
 In 2024 S. Drury asked whether 3 x 3 matrices are enough to describe a certain property of products of two
 matrices of any size [1]. The paper in this repository, [paper.tex](paper.tex), shows that the answer is yes,
