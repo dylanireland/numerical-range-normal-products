@@ -37,10 +37,9 @@
 \begin{abstract}
 Let $A_1$ and $A_2$ be normal matrices of order $n$, and let $z$ be a point of the numerical range
 $W(A_1A_2)$ of their product. In 2024 Drury asked whether there are always normal matrices $B_1$ and $B_2$ of order
-three with $W(B_j)\subseteq W(A_j)$ and $z\in W(B_1B_2)$. We show that the answer is yes, and that the same is true for
-products of any number of normal matrices. For two factors the eigenvalues of $B_j$ can be chosen among those of
-$A_j$, and in this case the answer can also be put together from theorems in Drury's paper. Order three cannot be
-replaced by
+three with $W(B_j)\subseteq W(A_j)$ and $z\in W(B_1B_2)$. The answer is yes, and the eigenvalues of $B_j$ can be chosen
+among those of $A_j$. This follows from a theorem that Drury proved in 1999. We give a direct proof and show that the
+answer is also yes for products of any number of normal matrices. Order three cannot be replaced by
 order two: we give two normal matrices of order three with entries $0$ and $\pm1$ such that $-1/2\in W(A_1A_2)$, while
 $-1/2\notin W(B_1B_2)$ for all normal matrices $B_j$ of order two with $W(B_j)\subseteq W(A_j)$. Order three also
 suffices for
@@ -72,7 +71,8 @@ $B_1$ and
 $B_2$ of order $3$ such that $W(B_1)\subseteq W(A_1)$, $W(B_2)\subseteq W(A_2)$ and $z\in W(B_1B_2)$?
 \end{question}
 
-The answer is yes, for two factors and for more.
+The answer is yes, for two factors and for more. For two factors this follows from a theorem of Drury from 1999
+\cite{D1}, as we explain below.
 
 \begin{theorem}\label{thm:main}
 Let $k\ge2$, let $A_1,\dots,A_k$ be complex matrices of order $n$, and let $z\in W(A_1A_2\cdots A_k)$. Then there are
@@ -113,7 +113,17 @@ there are nonnegative weights $s_i$ and $t_i$, both with sum $1$, such that
   \Bigl|z-\sum_is_ia_i\cdot\sum_it_ib_i\Bigr|\le
   \Bigl(\sum_is_i\Bigl|a_i-\sum_ls_la_l\Bigr|^2\Bigr)^{1/2}\Bigl(\sum_it_i\Bigl|b_i-\sum_lt_lb_l\Bigr|^2\Bigr)^{1/2}.
 \end{equation}
-So for two normal factors everything depends on how large the standard deviation of the eigenvalues can be if their
+According to the review of \cite{D1} in zbMATH (Zbl 0937.15022, by A. Kova\v{c}ec), the theorem of 1999 says more: the same
+points $z$ are obtained if only weights with at most three $s_i\ne0$ and at most three $t_i\ne0$ are allowed. This answers
+Question~\ref{q:drury}. Let $z\in W(A_1A_2)$, and take three eigenvalues of $A_1$ and three of $A_2$ that contain those with
+nonzero weights (if $n<3$, we repeat one). By the same theorem for order three there are normal matrices
+$B_1$ and $B_2$ with these eigenvalues and $z\in W(B_1B_2)$. So the case $k=2$ of Theorem~\ref{thm:main} for normal
+matrices, with the statement on the eigenvalues, is due to Drury. We have not seen the full text of \cite{D1}, and the
+first version of this paper did not mention the bound three. What we add is the case of more than two factors, the
+case of factors that are not normal, and that order two does not suffice.
+
+The paper \cite{D2} quotes the criterion without the bound three, but it also contains what is needed.
+For two normal factors everything depends on how large the standard deviation of the eigenvalues can be if their
 mean is given. By
 \cite[Lemma 19]{D2} at most three eigenvalues are needed for the maximum if no four of them lie on a line or on a
 circle, and

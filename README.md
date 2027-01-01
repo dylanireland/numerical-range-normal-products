@@ -5,8 +5,9 @@ By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: ple
 The paper is on Hexagon: [hexagon:2612.10714](https://hexagonmath.org/2612.10714).
 
 In 2024 S. Drury asked whether 3 x 3 matrices are enough to describe a certain property of products of two
-matrices of any size [1]. The paper in this repository, [paper.tex](paper.tex), shows that the answer is yes,
-also for products of more than two matrices, and that 2 x 2 matrices are not enough.
+matrices of any size [1]. The answer is yes, and for two matrices it follows from a theorem that Drury proved in 1999 [2].
+The paper in this repository, [paper.tex](paper.tex), gives a direct proof, and shows that the answer is also yes for
+products of more than two matrices and that 2 x 2 matrices are not enough.
 
 **The author of the question knew the answer.** Stephen Drury wrote on 25 December 2026 that he had already found it himself. The proof here was found independently.
 
@@ -68,10 +69,11 @@ them.
 ## Earlier work
 
 - Drury [1] showed that 2 x 2 matrices suffice for two factors if B1 and B2 do not have to be normal, and asked the question for
-  normal matrices. For two factors the answer can be put together from the theorems 2, 8, 18 and 21 in that paper. The paper
+  normal matrices. For two factors the answer can also be put together from the theorems 2, 8, 18 and 21 in that paper. The paper
   here gives a direct proof that works for any number of factors.
 - An earlier paper of Drury [2] describes exactly which points occur for two normal matrices with given
-  eigenvalues.
+  eigenvalues. According to its review in zbMATH the theorem there says that three eigenvalues of each matrix are enough.
+  This answers the question for two factors. The first version of the paper here did not mention that.
 - For one normal matrix C. Davis reduced a related problem, an inequality of Kantorovich, to pairs of eigenvalues in 1980
   [3].
 

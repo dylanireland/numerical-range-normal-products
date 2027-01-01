@@ -12,8 +12,9 @@ license: MIT
 abstract: >-
   In 2024 Drury asked whether every point of the numerical range of a product of two normal matrices also
   occurs for a product of two normal 3 x 3 matrices whose numerical ranges are not larger than the given ones.
-  This repository has a paper that shows that the answer is yes, also for more than two factors, and that 3
-  cannot be replaced by 2, and two programs that check the statements. Not peer reviewed. The programs are under
+  The answer is yes and follows from a theorem of Drury from 1999. This repository has a paper that gives a direct
+  proof, shows the same for more than two factors, and shows that 3 cannot be replaced by 2, and two programs that
+  check the statements. Not peer reviewed. The programs are under
   the MIT License. The paper and the text are under the Creative Commons Attribution 4.0 International License
   (CC BY 4.0).
 keywords:
